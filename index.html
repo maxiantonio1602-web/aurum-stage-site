@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Aurum Stage: piano de escenario con 87 samples propios y la reverb ambiental HALO. VST3, AU y Standalone para Windows y Mac.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum Stage</title>
+<meta name="claude:search" content="Página de venta en español de un plugin de piano para productores musicales, en formatos VST3, AU y Standalone para Windows y Mac. Muestra la interfaz, demos de audio para escuchar, características del piano y de la reverb ambiental, precio de lanzamiento y preguntas frecuentes. Estilo oscuro con dorado, como la tienda de un plugin de audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111215;--bg2:#17181c;--card:#1d1f24;--line:#2c2e34;--ink:#ecebe7;--mute:#a7a59f;--gold:#d8b46a;--gold2:#f1d79b;--goldd:#b8893f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--gold2)}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,60px);letter-spacing:.01em}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px;color:var(--gold2)}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--goldd));color:#16130c;font-weight:600;text-decoration:none;font-size:17px;border:0;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.ghost{background:none;border:1px solid var(--gold);color:var(--gold2)}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(17,18,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:500;letter-spacing:.18em;font-size:15px}
+.brand img{width:36px;height:36px;border-radius:9px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-size:15px}
+.links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:720px){.links{display:none}nav .btn{margin-left:auto}}
+
+.hero{background:radial-gradient(120% 90% at 50% 0%,#24252b 0%,var(--bg) 70%);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end;margin-bottom:36px}
+.hero .lead{font-size:20px;color:#d8d6d0}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.pricetag{font-size:15px;color:var(--mute)}
+.pricetag b{font-size:26px;color:var(--gold2);font-weight:600;margin-right:6px}
+.pricetag s{margin-left:4px}
+.shot{border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -10px 80px rgba(216,180,106,.12);overflow:hidden}
+.formats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.formats span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+
+#sonidos{background:var(--bg2);border-top:1px solid var(--line)}
+.players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.pl .row{display:flex;align-items:center;gap:14px}
+.pl button{flex:none;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--gold2),var(--goldd));display:grid;place-items:center}
+.pl button svg{width:20px;height:20px;fill:#16130c}
+.pl .t{font-weight:500;font-size:19px}
+.pl .d{font-size:14px;color:var(--mute)}
+.bar{height:6px;background:#2b2d33;border-radius:3px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--gold);border-radius:3px}
+.time{font-size:13px;color:var(--mute);display:flex;justify-content:space-between}
+@media(max-width:900px){.players{grid-template-columns:minmax(0,1fr)}}
+
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin-top:20px}
+.feat ul{padding:0;margin:0;list-style:none}
+.feat li{padding:12px 0;border-top:1px solid var(--line)}
+.feat li b{font-weight:500;color:var(--ink)}
+.feat li span{display:block;color:var(--mute);font-size:16px}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 44px}
+.big div{border-left:1px solid var(--gold);padding-left:14px}
+.big b{display:block;font-size:clamp(30px,4vw,44px);font-weight:500;color:var(--gold2);line-height:1.1}
+.big span{font-size:15px;color:var(--mute)}
+@media(max-width:720px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.presets span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:15px}
+
+#precio{background:linear-gradient(180deg,var(--bg2),#1a1710)}
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.box{background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:32px}
+.box .p{font-size:64px;font-weight:500;color:var(--gold2);line-height:1}
+.box .p small{font-size:22px;color:var(--mute);margin-left:6px}
+.box .was{color:var(--mute);margin:8px 0 20px}
+.box ul{margin:0 0 24px;padding-left:20px;color:#d8d6d0}
+.box .btn{width:100%}
+.box .fine{font-size:14px;color:var(--mute);margin:14px 0 0}
+@media(max-width:820px){.buy{grid-template-columns:minmax(0,1fr)}}
+
+.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.req div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+@media(max-width:620px){.req{grid-template-columns:minmax(0,1fr)}}
+
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:19px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:#cfcdc7}
+
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#inicio"><img src="logo-final.png" alt="">AURUM AUDIO</a>
+  <div class="links"><a href="#sonidos">Escuchar</a><a href="#caracteristicas">Características</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></div>
+  <a class="btn" href="#precio">Comprar</a>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Aurum Stage</h1>
+      <p class="lead">Un piano de escenario brillante y definido, grabado nota por nota, con HALO: una reverb ambiental pensada para que el piano flote.</p>
+      <div class="formats"><span>VST3</span><span>AU</span><span>Standalone</span><span>Windows</span><span>macOS</span></div>
+    </div>
+    <div>
+      <div class="cta">
+        <a class="btn" href="https://maxiantonio.gumroad.com/l/aurum-stage">Comprar ahora</a>
+        <a class="btn ghost" href="#sonidos">Escuchar demos</a>
+      </div>
+      <p class="pricetag" style="margin-top:14px"><b>USD 19</b>precio de lanzamiento <s>USD 29</s></p>
+    </div>
+  </div>
+  <div class="shot"><img src="interfaz.png" alt="Interfaz de Aurum Stage: perillas doradas de piano, reverb HALO, volumen y un teclado de 88 teclas"></div>
+</div></header>
+
+<section class="band" id="sonidos"><div class="wrap">
+  <h2>Escúchalo antes de comprar</h2>
+  <p class="mute">Tres demos hechos solo con Aurum Stage, uno por cada estilo de sonido.</p>
+  <div class="players" id="players"></div>
+</div></section>
+
+<section class="band" id="caracteristicas"><div class="wrap">
+  <h2>Un piano, un espacio, nada que sobre</h2>
+  <p class="mute">Aurum Stage hace una sola cosa y la hace bien: darte un piano listo para la mezcla, con un ambiente propio incluido.</p>
+  <div class="big">
+    <div><b>87</b><span>samples grabados</span></div>
+    <div><b>3</b><span>capas de dinámica por nota</span></div>
+    <div><b>24 bit</b><span>48 kHz</span></div>
+    <div><b>8</b><span>presets de fábrica</span></div>
+  </div>
+  <div class="feat">
+    <div>
+      <h3>El piano</h3>
+      <ul>
+        <li><b>Grabado de verdad</b><span>29 notas a lo largo del teclado, cada una en suave, medio y fuerte.</span></li>
+        <li><b>Tono y martillo</b><span>Ajusta el brillo y el ataque para que corte en la mezcla o se quede atrás.</span></li>
+        <li><b>Dinámica, resonancia y release</b><span>Controla cuánto responde a tu toque y cuánto se sostiene cada nota.</span></li>
+        <li><b>Ancho estéreo</b><span>Desde un piano centrado hasta uno que llena los parlantes.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>HALO, la reverb ambiental</h3>
+      <ul>
+        <li><b>Decay de hasta 40 segundos</b><span>De una sala corta a una nube que no se termina.</span></li>
+        <li><b>Shimmer</b><span>Suma una octava arriba a la cola para pads etéreos.</span></li>
+        <li><b>Shade</b><span>Ecos difusos que se funden en una reverb oscura y ancha.</span></li>
+        <li><b>Mod, tono, tamaño y pre-delay</b><span>Todo a la vista, sin menús escondidos.</span></li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:44px">Presets incluidos</h3>
+  <div class="presets" id="presets"></div>
+  <p class="mute" style="margin-top:14px">Guarda tus propios sonidos con el botón SAVE y llévalos a cualquier proyecto.</p>
+</div></section>
+
+<section class="band" id="precio"><div class="wrap buy">
+  <div>
+    <h2>Precio de lanzamiento</h2>
+    <p>Durante el lanzamiento, Aurum Stage cuesta USD 19. Después sube a su precio normal de USD 29.</p>
+    <p class="mute">Pagas una sola vez. Sin suscripciones y con actualizaciones gratuitas de la versión 1.</p>
+  </div>
+  <div class="box">
+    <div class="p">USD 19<small>pago único</small></div>
+    <div class="was">Precio normal <s>USD 29</s></div>
+    <ul>
+      <li>Instaladores para Windows y macOS</li>
+      <li>VST3, AU y versión Standalone</li>
+      <li>87 samples y 8 presets</li>
+      <li>Reverb HALO incluida</li>
+      <li>Licencia personal para 2 computadores</li>
+    </ul>
+    <a class="btn" id="buy" href="https://maxiantonio.gumroad.com/l/aurum-stage">Comprar Aurum Stage</a>
+    <p class="fine">Pago seguro con tarjeta o PayPal. Recibes el enlace de descarga por correo al instante.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Requisitos</h2>
+  <div class="req">
+    <div><h3>Windows</h3><p class="mute">Windows 10 u 11 de 64 bits. VST3 o Standalone. Funciona en FL Studio, Ableton Live, Reaper, Cubase, Studio One y otros DAW compatibles con VST3.</p></div>
+    <div><h3>macOS</h3><p class="mute">Mac con Intel o Apple Silicon. VST3, AU o Standalone. Funciona en Logic Pro, GarageBand, Ableton Live y otros DAW compatibles.</p></div>
+  </div>
+  <p class="mute" style="margin-top:16px">Instalador de unos 106 MB en Windows y 142 MB en Mac. Necesitas un teclado MIDI o el piano roll de tu DAW para tocarlo.</p>
+</div></section>
+
+<section class="band" id="preguntas" style="background:var(--bg2)"><div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <div id="faq"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="brand" href="#inicio"><img src="logo-final.png" alt="">AURUM AUDIO</a>
+  <span>© 2026 Aurum Audio. Hecho en Chile.</span>
+</div></footer>
+
+<script>
+{
+  const demos=[
+    {t:"Stage Grand",d:"El piano tal cual, brillante y al frente",f:"demo-stage-grand.mp3"},
+    {t:"Halo Cloud",d:"Piano con una cola larga y modulada",f:"demo-halo-cloud.mp3"},
+    {t:"Shade Hall",d:"Ecos difusos y una sala oscura",f:"demo-shade-hall.mp3"}
+  ];
+  const presets=["Stage Grand","Concert Grand","Soft Felt","Bright Pop","Halo Cloud","Shimmer Heaven","Shade Hall","Dark Cinematic"];
+  const faq=[
+    ["¿Qué recibo al comprar?","Un correo con el enlace de descarga de los instaladores para Windows y Mac, más tu clave de licencia."],
+    ["¿Es una suscripción?","No. Pagas una vez y es tuyo. Las actualizaciones de la versión 1 son gratis."],
+    ["¿En cuántos computadores lo puedo instalar?","En hasta 2 computadores tuyos, por ejemplo el del estudio y un notebook."],
+    ["En Mac me sale un aviso de seguridad al instalar","Haz clic derecho sobre el instalador y elige Abrir. Si macOS lo bloquea, ve a Ajustes del Sistema, Privacidad y seguridad, y presiona Abrir igualmente. Solo se hace una vez."],
+    ["¿Funciona en FL Studio?","Sí. Después de instalar, en FL Studio ve a Options, Manage plugins, presiona Find plugins y abre Aurum Stage."],
+    ["¿Puedo usarlo en canciones que vendo?","Sí. Todo lo que grabes con Aurum Stage es tuyo y lo puedes publicar y vender sin pagar nada extra."],
+    ["¿Hay reembolsos?","Escucha los demos antes de comprar. Si el plugin no funciona en tu equipo y no logramos resolverlo, te devolvemos el dinero dentro de 14 días."]
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const play='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+  const pause='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+  const box=document.getElementById("players");
+  box.innerHTML=demos.map((x,i)=>`<div class="pl"><div class="row"><button id="pb${i}" aria-label="Reproducir ${esc(x.t)}">${play}</button><div><div class="t">${esc(x.t)}</div><div class="d">${esc(x.d)}</div></div></div><div class="bar" id="bar${i}"><i></i></div><div class="time"><span id="c${i}">0:00</span><span id="l${i}">0:00</span></div><audio id="a${i}" preload="metadata" src="${esc(x.f)}"></audio></div>`).join("");
+  const auds=demos.map((_,i)=>document.getElementById("a"+i));
+  auds.forEach((a,i)=>{
+    const b=document.getElementById("pb"+i),bar=document.getElementById("bar"+i);
+    a.addEventListener("loadedmetadata",()=>{document.getElementById("l"+i).textContent=fmt(a.duration)});
+    a.addEventListener("timeupdate",()=>{bar.firstChild.style.width=(a.currentTime/a.duration*100||0)+"%";document.getElementById("c"+i).textContent=fmt(a.currentTime)});
+    a.addEventListener("play",()=>{b.innerHTML=pause});
+    a.addEventListener("pause",()=>{b.innerHTML=play});
+    a.addEventListener("ended",()=>{b.innerHTML=play});
+    b.addEventListener("click",()=>{if(a.paused){auds.forEach(o=>o!==a&&o.pause());a.play().catch(()=>{})}else a.pause()});
+    bar.addEventListener("click",e=>{const r=bar.getBoundingClientRect();if(a.duration)a.currentTime=(e.clientX-r.left)/r.width*a.duration});
+  });
+  document.getElementById("presets").innerHTML=presets.map(p=>`<span>${esc(p)}</span>`).join("");
+  document.getElementById("faq").innerHTML=faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
